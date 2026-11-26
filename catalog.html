@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog — MARJON Ayollar Sumkalari</title>
+  <meta name="description" content="Tote, Shoulder, Crossbody va Clutch sumkalar kolleksiyasi.">
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Loyiha CSS uslublari -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. HEADER (NAVBAR)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        MARJON
+        <span>Atelier • Tashkent</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+          <li><a href="catalog.html" class="nav-link active">Katalog</a></li>
+          <li><a href="index.html#atmosphere" class="nav-link">Brend haqida</a></li>
+          <li><a href="admin.html" class="nav-link" style="opacity: 0.5;">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-toggle-btn js-cart-toggle" aria-label="Savatchani ko'rish">
+          <span>Savatcha</span>
+          <span class="cart-count-badge js-cart-count">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Menyu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. ASOSIY QISM (KATALOG)
+       ====================================================================== -->
+  <main>
+    <section class="catalog-header">
+      <div class="container">
+        <span class="section-eyebrow">Onlayn Do'kon</span>
+        <h1 class="section-title">Barcha Sumkalar</h1>
+        <p class="section-subtitle">
+          Har qanday vaziyat uchun mos keladigan nafis proporsiyalar va yuqori sifatli materiallar.
+        </p>
+
+        <!-- FILTRLAR PANELI -->
+        <div class="filter-bar">
+          <div class="category-filters">
+            <button type="button" class="filter-btn active" data-category="all">Barchasi</button>
+            <button type="button" class="filter-btn" data-category="Shoulder">Shoulder</button>
+            <button type="button" class="filter-btn" data-category="Tote">Tote</button>
+            <button type="button" class="filter-btn" data-category="Crossbody">Crossbody</button>
+            <button type="button" class="filter-btn" data-category="Clutch">Clutch</button>
+          </div>
+
+          <div class="filter-secondary-group">
+            <select id="colorFilterSelect" class="color-filter-select" aria-label="Rang bo'yicha saralash">
+              <option value="all">Barcha ranglar</option>
+            </select>
+
+            <select id="sortSelect" class="sort-select" aria-label="Narx bo'yicha tartiblash">
+              <option value="default">Tavsiya etilgan</option>
+              <option value="price-asc">Narxi: Arzonroq</option>
+              <option value="price-desc">Narxi: Qimmatroq</option>
+              <option value="name-asc">Nomi bo'yicha</option>
+            </select>
+
+            <span class="catalog-stats" id="catalogStats">8 ta sumka</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAHSULOTLAR GRIDI -->
+    <section class="catalog-section container">
+      <div class="product-grid" id="catalogGrid">
+        <!-- catalog.js orqali dinamik chiziladi -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       3. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4 class="brand-logo" style="margin-bottom: 0.5rem;">MARJON</h4>
+          <p>
+            Ayollar sumkalarida sokin hashamat va zamonaviy minimalizm uyg'unligi.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Katalog</h5>
+          <ul class="footer-links">
+            <li><a href="catalog.html?category=Shoulder" class="footer-link">Shoulder sumkalar</a></li>
+            <li><a href="catalog.html?category=Tote" class="footer-link">Tote sumkalar</a></li>
+            <li><a href="catalog.html?category=Crossbody" class="footer-link">Crossbody sumkalar</a></li>
+            <li><a href="catalog.html?category=Clutch" class="footer-link">Clutch modellar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Sahifalar</h5>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Bosh sahifa</a></li>
+            <li><a href="catalog.html" class="footer-link">Barcha sumkalar</a></li>
+            <li><a href="index.html#atmosphere" class="footer-link">Biz haqimizda</a></li>
+            <li><a href="admin.html" class="footer-link">Admin kirish</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Bog'lanish</h5>
+          <ul class="footer-links">
+            <li class="footer-link">+998 (90) 123-45-67</li>
+            <li class="footer-link">info@marjon-atelier.uz</li>
+            <li class="footer-link">Toshkent sh., Mirobod tumani</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MARJON Atelier. Barcha huquqlar himoyalangan.</p>
+        <p>Quiet Luxury & Minimalist E-Commerce</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       4. SAVATCHA OYNASI (CART DRAWER)
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Savatcha">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Savatcha</h3>
+      <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Yopish">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawerCartItems"></div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="cart-summary-row">
+        <span>Yetkazib berish:</span>
+        <span style="color: var(--status-success); font-weight: 500;">Bepul</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Jami summa:</span>
+        <span id="drawerTotal">0 so'm</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+        Buyurtma berish
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       5. CHECKOUT VA SUCCESS MODALLARI
+       ====================================================================== -->
+  <div class="modal-backdrop" id="checkoutBackdrop"></div>
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="checkoutCloseBtn">&times;</button>
+      <h3 class="modal-title">Buyurtmani rasmiylashtirish</h3>
+      <p class="modal-desc">Ma'lumotlaringizni qoldiring, tez orada operatorimiz bog'lanadi.</p>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="customerName" class="form-label">Ism va Familiyangiz *</label>
+          <input type="text" id="customerName" required placeholder="Masalan: Nilufar Karimova">
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone" class="form-label">Telefon raqamingiz *</label>
+          <input type="tel" id="customerPhone" required placeholder="+998 90 123 45 67">
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress" class="form-label">Yetkazib berish manzili *</label>
+          <textarea id="customerAddress" rows="2" required placeholder="Shahar, tuman, ko'cha, uy raqami"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customerNote" class="form-label">Qo'shimcha istaklar (ixtiyoriy)</label>
+          <input type="text" id="customerNote" placeholder="Eshik kodi, qulay yetkazish vaqti...">
+        </div>
+
+        <div style="background-color: var(--bg-surface); padding: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: var(--text-sm); color: var(--ink-secondary);">To'lanadigan summa:</span>
+          <strong id="checkoutTotalAmount" style="font-size: var(--text-base); color: var(--ink-primary);">0 so'm</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="successModalBackdrop"></div>
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-card text-center" style="max-width: 460px;">
+      <button type="button" class="modal-close-btn" id="successModalCloseBtn">&times;</button>
+      <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--status-success-bg); color: var(--status-success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 class="modal-title">Rahmat, buyurtmangiz qabul qilindi!</h3>
+      <p class="modal-desc" style="margin-bottom: 1.25rem;">
+        Buyurtma raqamingiz: <strong id="successOrderId" style="color: var(--ink-primary);"></strong>
+      </p>
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 2rem;">
+        Menejerimiz 15 daqiqa ichida siz bilan bog'lanib, yetkazib berish vaqtini aniqlashtiradi.
+      </p>
+      <button type="button" class="btn btn-primary" onclick="closeSuccessModal()">Xaridni davom ettirish</button>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+
+  <!-- SKRIPTLAR -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

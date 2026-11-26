@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARJON — Ayollar Sumkalari Kolleksiyasi</title>
+  <meta name="description" content="Quiet Luxury va Editorial Minimalism uslubidagi ayollar sumkalari onlayn do'koni.">
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Loyiha CSS uslublari -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. SAYT HEADER (NAVBAR)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="index.html" class="brand-logo">
+        MARJON
+        <span>Atelier • Tashkent</span>
+      </a>
+
+      <!-- Asosiy menyu havolalari -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Bosh sahifa</a></li>
+          <li><a href="catalog.html" class="nav-link">Katalog</a></li>
+          <li><a href="#atmosphere" class="nav-link">Brend haqida</a></li>
+          <li><a href="admin.html" class="nav-link" style="opacity: 0.5;">Admin</a></li>
+        </ul>
+      </nav>
+
+      <!-- O'ng tomondagi tugmalar -->
+      <div class="nav-actions">
+        <button type="button" class="cart-toggle-btn js-cart-toggle" aria-label="Savatchani ko'rish">
+          <span>Savatcha</span>
+          <span class="cart-count-badge js-cart-count">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Menyu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. ASOSIY QISM (MAIN CONTENT)
+       ====================================================================== -->
+  <main>
+    <!-- HERO BANNER -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-item">
+          <span class="hero-eyebrow">Yangi Mavsum • 2026</span>
+          <h1 class="hero-title">Sokin nafosat, <em>abadiy uslub.</em></h1>
+          <p class="hero-description">
+            Kundalik hayotingizga estetik qulaylik va vazmin hashamat olib kiruvchi, har bir chizig'i puxta o'ylangan ayollar sumkalari.
+          </p>
+          <div class="hero-cta-group">
+            <a href="catalog.html" class="btn btn-primary btn-lg">Kolleksiyani ko'rish</a>
+            <a href="catalog.html?category=Shoulder" class="btn btn-secondary btn-lg">Shoulder sumkalar</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-item">
+          <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1000&auto=format&fit=crop" alt="Marjon Atelier sumka kolleksiyasi" class="hero-image">
+          </div>
+          <div class="hero-floating-card">
+            <strong>Luna Shoulder Bag</strong>
+            <p>Iliq bej tusdagi silliq eko-charm va nozik detallar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YANGI KOLLEKSIYA (NEW ARRIVALS) -->
+    <section class="section-padding container">
+      <div class="section-header text-center reveal-item">
+        <span class="section-eyebrow">Eng sara tanlov</span>
+        <h2 class="section-title">Yangi Kolleksiya</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+          Zamonaviy ayolning har bir kuni uchun mo'ljallangan vazmin va nafis modellar.
+        </p>
+      </div>
+
+      <div class="product-grid" id="newArrivalsGrid">
+        <!-- JavaScript orqali dinamik yuklanadi -->
+      </div>
+
+      <div class="text-center" style="margin-top: 3.5rem;">
+        <a href="catalog.html" class="btn btn-secondary btn-lg">Barcha mahsulotlar (8)</a>
+      </div>
+    </section>
+
+    <!-- BREND ATMOSFERASI VA FALSAFASI (EDITORIAL ATMOSPHERE) -->
+    <section class="atmosphere-section section-padding" id="atmosphere">
+      <div class="container atmosphere-grid">
+        <div class="atmosphere-img-wrap reveal-item">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1000&auto=format&fit=crop" alt="Marjon dizayn jarayoni" class="atmosphere-img">
+        </div>
+        <div class="atmosphere-content reveal-item">
+          <span class="section-eyebrow">Falsafamiz</span>
+          <blockquote class="atmosphere-quote">
+            "Haqiqiy hashamat baland ovozda e'tibor talab qilmaydi — u nozik choklar, sifatli material va vazmin uslubda o'zini namoyon etadi."
+          </blockquote>
+          <p style="margin-bottom: 2rem;">
+            Marjon Atelier sumkalari vaqtinchalik trendlarga emas, balki yillar o'tsa ham o'z qadrini yo'qotmaydigan klassik estetika va qulaylikka tayanadi.
+          </p>
+          <span class="atmosphere-author">— MARJON ATELIER, TOSHKENT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFZALLIKLAR PANELI (TRUST STRIP) -->
+    <section class="values-strip container">
+      <div class="values-grid">
+        <div class="value-item reveal-item">
+          <h4>Premium Materiallar</h4>
+          <p>Yumshoq, chidamli va teginish yoqimli bo'lgan yuqori sinf eko-charm.</p>
+        </div>
+        <div class="value-item reveal-item">
+          <h4>O'zbekiston Bo'ylab Yetkazish</h4>
+          <p>Toshkent shahrida 24 soatda, viloyatlarga 2-3 ish kunida xavfsiz yetkazish.</p>
+        </div>
+        <div class="value-item reveal-item">
+          <h4>Ishonchli Xarid</h4>
+          <p>Mahsulotni qo'lingizga olib ko'rganingizdan so'ng xarid qilish imkoniyati.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       3. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4 class="brand-logo" style="margin-bottom: 0.5rem;">MARJON</h4>
+          <p>
+            Ayollar sumkalarida sokin hashamat va zamonaviy minimalizm uyg'unligi.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Katalog</h5>
+          <ul class="footer-links">
+            <li><a href="catalog.html?category=Shoulder" class="footer-link">Shoulder sumkalar</a></li>
+            <li><a href="catalog.html?category=Tote" class="footer-link">Tote sumkalar</a></li>
+            <li><a href="catalog.html?category=Crossbody" class="footer-link">Crossbody sumkalar</a></li>
+            <li><a href="catalog.html?category=Clutch" class="footer-link">Clutch modellar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Sahifalar</h5>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Bosh sahifa</a></li>
+            <li><a href="catalog.html" class="footer-link">Barcha sumkalar</a></li>
+            <li><a href="#atmosphere" class="footer-link">Biz haqimizda</a></li>
+            <li><a href="admin.html" class="footer-link">Admin kirish</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Bog'lanish</h5>
+          <ul class="footer-links">
+            <li class="footer-link">+998 (90) 123-45-67</li>
+            <li class="footer-link">info@marjon-atelier.uz</li>
+            <li class="footer-link">Toshkent sh., Mirobod tumani</li>
+            <li class="footer-link" style="margin-top: 0.5rem; font-weight: 500;">Dush - Yakshanba: 09:00 - 21:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MARJON Atelier. Barcha huquqlar himoyalangan.</p>
+        <p>Quiet Luxury & Minimalist E-Commerce</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       4. SAVATCHA OYNASI (CART DRAWER)
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Savatcha">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Savatcha</h3>
+      <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Yopish">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawerCartItems">
+      <!-- JavaScript orqali to'ldiriladi -->
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="cart-summary-row">
+        <span>Yetkazib berish:</span>
+        <span style="color: var(--status-success); font-weight: 500;">Bepul</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Jami summa:</span>
+        <span id="drawerTotal">0 so'm</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+        Buyurtma berish
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       5. BUYURTMA FORMASI (CHECKOUT MODAL)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="checkoutBackdrop"></div>
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="checkoutCloseBtn">&times;</button>
+      <h3 class="modal-title">Buyurtmani rasmiylashtirish</h3>
+      <p class="modal-desc">Hech qanday ro'yxatdan o'tish talab qilinmaydi. Ma'lumotlaringizni qoldiring, tez orada operatorimiz bog'lanadi.</p>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="customerName" class="form-label">Ism va Familiyangiz *</label>
+          <input type="text" id="customerName" required placeholder="Masalan: Nilufar Karimova">
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone" class="form-label">Telefon raqamingiz *</label>
+          <input type="tel" id="customerPhone" required placeholder="+998 90 123 45 67">
+          <div class="form-hint">Buyurtmani tasdiqlash uchun ushbu raqamga qo'ng'iroq qilamiz.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress" class="form-label">Yetkazib berish manzili *</label>
+          <textarea id="customerAddress" rows="2" required placeholder="Shahar, tuman, ko'cha, uy raqami"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customerNote" class="form-label">Qo'shimcha istaklar (ixtiyoriy)</label>
+          <input type="text" id="customerNote" placeholder="Eshik kodi, qulay yetkazish vaqti...">
+        </div>
+
+        <div style="background-color: var(--bg-surface); padding: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: var(--text-sm); color: var(--ink-secondary);">To'lanadigan summa:</span>
+          <strong id="checkoutTotalAmount" style="font-size: var(--text-base); color: var(--ink-primary);">0 so'm</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       6. BUYURTMA QABUL QILINDI MODALI (SUCCESS MODAL)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="successModalBackdrop"></div>
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-card text-center" style="max-width: 460px;">
+      <button type="button" class="modal-close-btn" id="successModalCloseBtn">&times;</button>
+      <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--status-success-bg); color: var(--status-success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 class="modal-title">Rahmat, buyurtmangiz qabul qilindi!</h3>
+      <p class="modal-desc" style="margin-bottom: 1.25rem;">
+        Buyurtma raqamingiz: <strong id="successOrderId" style="color: var(--ink-primary);"></strong>
+      </p>
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 2rem;">
+        Menejerimiz 15 daqiqa ichida siz bilan bog'lanib, yetkazib berish vaqtini aniqlashtiradi.
+      </p>
+      <button type="button" class="btn btn-primary" onclick="closeSuccessModal()">Xaridni davom ettirish</button>
+    </div>
+  </div>
+
+  <!-- TOAST BILDIRISHNOMA KONTEYNERI -->
+  <div class="toast-container"></div>
+
+  <!-- SKRIPTLAR -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Bosh sahifadagi Yangi Kolleksiya mahsulotlarini render qilish
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('newArrivalsGrid');
+      if (!grid) return;
+
+      const products = getProducts();
+      // Yangi kolleksiya (isNew: true bo'lganlar, agar kam bo'lsa dastlabki 4 tasini)
+      const newArrivals = products.filter(p => p.isNew).slice(0, 4);
+      
+      grid.innerHTML = newArrivals.map(product => createProductCardHTML(product)).join('');
+      
+      // Yangi elementlarni Scroll Reveal ga ulash
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
