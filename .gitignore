@@ -16,3 +16,4 @@ npm-debug.log*
 # Temp
 .temp/
 .cache/
+*.bat
