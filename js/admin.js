@@ -114,6 +114,8 @@ function showLogin() {
   if (dashboardSection) dashboardSection.style.display = 'none';
   const pinInput = document.getElementById('adminPinInput');
   if (pinInput) pinInput.value = '';
+  const logoutBtn = document.getElementById('adminLogoutBtn');
+  if (logoutBtn) logoutBtn.style.display = 'none';
 }
 
 function showDashboard() {
@@ -121,6 +123,8 @@ function showDashboard() {
   const dashboardSection = document.getElementById('adminDashboardSection');
   if (loginSection) loginSection.style.display = 'none';
   if (dashboardSection) dashboardSection.style.display = 'block';
+  const logoutBtn = document.getElementById('adminLogoutBtn');
+  if (logoutBtn) logoutBtn.style.display = 'inline-flex';
 
   renderOrdersTable();
   renderProductsTable();
@@ -149,8 +153,8 @@ function setupAdminTabs() {
 // --------------------------------------------------------------------------
 function renderOrdersTable() {
   const tbody = document.getElementById('ordersTableBody');
+  const cardsContainer = document.getElementById('ordersCardsContainer');
   const countEl = document.getElementById('ordersCountBadge');
-  if (!tbody) return;
 
   const orders = getOrders();
 
@@ -159,62 +163,136 @@ function renderOrdersTable() {
   }
 
   if (orders.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="8" style="text-align: center; padding: 3rem; color: var(--ink-secondary);">
+    if (tbody) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" style="text-align: center; padding: 3rem; color: var(--ink-secondary);">
+            Hozircha hech qanday buyurtma kelib tushmagan.
+          </td>
+        </tr>
+      `;
+    }
+    if (cardsContainer) {
+      cardsContainer.innerHTML = `
+        <div class="admin-empty-state">
           Hozircha hech qanday buyurtma kelib tushmagan.
-        </td>
-      </tr>
-    `;
+        </div>
+      `;
+    }
     return;
   }
 
-  tbody.innerHTML = orders.map(order => {
-    const itemsList = (order.items || []).map(item => `
-      <div style="margin-bottom: 4px;">
-        • <strong>${item.name}</strong> (${item.colorName}) x ${item.quantity} dona
-      </div>
-    `).join('');
+  // 1. Desktop jadval
+  if (tbody) {
+    tbody.innerHTML = orders.map(order => {
+      const itemsList = (order.items || []).map(item => `
+        <div style="margin-bottom: 4px;">
+          • <strong>${item.name}</strong> (${item.colorName}) x ${item.quantity} dona
+        </div>
+      `).join('');
 
-    return `
-      <tr>
-        <td>
-          <strong style="font-family: monospace; font-size: 0.85rem;">#${order.id}</strong>
-        </td>
-        <td style="color: var(--ink-secondary); font-size: 0.8rem; white-space: nowrap;">
-          ${formatDate(order.createdAt)}
-        </td>
-        <td>
-          <strong>${order.customer?.fullName || '-'}</strong>
-          ${order.customer?.note ? `<div style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px;">Izoh: "${order.customer.note}"</div>` : ''}
-        </td>
-        <td>
-          <a href="tel:${order.customer?.phone}" style="color: var(--ink-primary); font-weight: 500; text-decoration: underline;">
-            ${order.customer?.phone || '-'}
-          </a>
-        </td>
-        <td style="max-width: 200px; font-size: 0.8rem; color: var(--ink-secondary);">
-          ${order.customer?.address || '-'}
-        </td>
-        <td style="font-size: 0.8rem;">
-          ${itemsList}
-        </td>
-        <td>
-          <strong>${formatPrice(order.totalAmount)}</strong>
-        </td>
-        <td>
-          <select 
-            class="status-select" 
-            onchange="handleOrderStatusChange('${order.id}', this.value)"
-            style="padding: 0.4rem 0.6rem; font-size: 0.75rem; background: var(--bg-surface); cursor: pointer; border: 1px solid var(--border-subtle);">
-            <option value="Yangi" ${order.status === 'Yangi' ? 'selected' : ''}>Yangi</option>
-            <option value="Bog'lanildi" ${order.status === 'Bog\'lanildi' ? 'selected' : ''}>Bog'lanildi</option>
-            <option value="Yetkazildi" ${order.status === 'Yetkazildi' ? 'selected' : ''}>Yetkazildi</option>
-          </select>
-        </td>
-      </tr>
-    `;
-  }).join('');
+      return `
+        <tr>
+          <td>
+            <strong style="font-family: monospace; font-size: 0.85rem;">#${order.id}</strong>
+          </td>
+          <td style="color: var(--ink-secondary); font-size: 0.8rem; white-space: nowrap;">
+            ${formatDate(order.createdAt)}
+          </td>
+          <td>
+            <strong>${order.customer?.fullName || '-'}</strong>
+            ${order.customer?.note ? `<div style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px;">Izoh: "${order.customer.note}"</div>` : ''}
+          </td>
+          <td>
+            <a href="tel:${order.customer?.phone}" style="color: var(--ink-primary); font-weight: 500; text-decoration: underline;">
+              ${order.customer?.phone || '-'}
+            </a>
+          </td>
+          <td style="max-width: 200px; font-size: 0.8rem; color: var(--ink-secondary);">
+            ${order.customer?.address || '-'}
+          </td>
+          <td style="font-size: 0.8rem;">
+            ${itemsList}
+          </td>
+          <td>
+            <strong>${formatPrice(order.totalAmount)}</strong>
+          </td>
+          <td>
+            <select 
+              class="status-select" 
+              onchange="handleOrderStatusChange('${order.id}', this.value)">
+              <option value="Yangi" ${order.status === 'Yangi' ? 'selected' : ''}>Yangi</option>
+              <option value="Bog'lanildi" ${order.status === 'Bog\'lanildi' ? 'selected' : ''}>Bog'lanildi</option>
+              <option value="Yetkazildi" ${order.status === 'Yetkazildi' ? 'selected' : ''}>Yetkazildi</option>
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // 2. Mobil kartochkalar
+  if (cardsContainer) {
+    cardsContainer.innerHTML = orders.map(order => {
+      const itemsList = (order.items || []).map(item => `
+        <div class="mobile-order-item">
+          • <strong>${item.name}</strong> (${item.colorName}) — ${item.quantity} dona × ${formatPrice(item.price)}
+        </div>
+      `).join('');
+
+      return `
+        <div class="admin-order-card">
+          <div class="admin-order-card-header">
+            <div class="admin-order-id-wrap">
+              <span class="admin-order-badge">#${order.id}</span>
+              <span class="admin-order-date">${formatDate(order.createdAt)}</span>
+            </div>
+            <div class="admin-order-status-wrap">
+              <select 
+                class="status-select" 
+                onchange="handleOrderStatusChange('${order.id}', this.value)">
+                <option value="Yangi" ${order.status === 'Yangi' ? 'selected' : ''}>Yangi</option>
+                <option value="Bog'lanildi" ${order.status === 'Bog\'lanildi' ? 'selected' : ''}>Bog'lanildi</option>
+                <option value="Yetkazildi" ${order.status === 'Yetkazildi' ? 'selected' : ''}>Yetkazildi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-order-card-body">
+            <div class="admin-order-customer">
+              <div class="customer-name">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <strong>${order.customer?.fullName || '-'}</strong>
+              </div>
+              <a href="tel:${order.customer?.phone}" class="customer-phone">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                ${order.customer?.phone || '-'}
+              </a>
+              <div class="customer-address">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>${order.customer?.address || '-'}</span>
+              </div>
+              ${order.customer?.note ? `
+                <div class="customer-note">
+                  <span class="note-label">Izoh:</span> "${order.customer.note}"
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="admin-order-items">
+              <div class="order-items-title">Mahsulotlar:</div>
+              ${itemsList}
+            </div>
+          </div>
+
+          <div class="admin-order-card-footer">
+            <span class="order-total-label">Jami to'lov:</span>
+            <span class="order-total-val">${formatPrice(order.totalAmount)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
 }
 
 window.handleOrderStatusChange = function(orderId, newStatus) {
@@ -228,8 +306,8 @@ window.handleOrderStatusChange = function(orderId, newStatus) {
 // --------------------------------------------------------------------------
 function renderProductsTable() {
   const tbody = document.getElementById('productsTableBody');
+  const cardsContainer = document.getElementById('productsCardsContainer');
   const countEl = document.getElementById('productsCountBadge');
-  if (!tbody) return;
 
   const products = getProducts();
 
@@ -238,55 +316,109 @@ function renderProductsTable() {
   }
 
   if (products.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6" style="text-align: center; padding: 3rem; color: var(--ink-secondary);">
+    if (tbody) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 3rem; color: var(--ink-secondary);">
+            Hozircha hech qanday mahsulot mavjud emas.
+          </td>
+        </tr>
+      `;
+    }
+    if (cardsContainer) {
+      cardsContainer.innerHTML = `
+        <div class="admin-empty-state">
           Hozircha hech qanday mahsulot mavjud emas.
-        </td>
-      </tr>
-    `;
+        </div>
+      `;
+    }
     return;
   }
 
-  tbody.innerHTML = products.map(product => {
-    const swatches = (product.colors || []).map(c => `
-      <span class="swatch-circle" style="background-color: ${c.hex};" title="${c.name}"></span>
-    `).join('');
+  // 1. Desktop jadval
+  if (tbody) {
+    tbody.innerHTML = products.map(product => {
+      const swatches = (product.colors || []).map(c => `
+        <span class="swatch-circle" style="background-color: ${c.hex};" title="${c.name}"></span>
+      `).join('');
 
-    return `
-      <tr>
-        <td style="width: 60px;">
-          <img src="${product.images[0]}" alt="${product.name}" style="width: 50px; aspect-ratio: 3/4; object-fit: cover;">
-        </td>
-        <td>
-          <strong>${product.name}</strong>
-          ${product.isNew ? '<span class="status-badge status-new" style="margin-left: 6px; font-size: 0.6rem;">Yangi</span>' : ''}
-          <div style="font-size: 0.75rem; color: var(--ink-secondary); margin-top: 2px;">
-            ${product.dimensions || ''} • ${product.material || ''}
+      return `
+        <tr>
+          <td style="width: 60px;">
+            <img src="${product.images[0]}" alt="${product.name}" style="width: 50px; aspect-ratio: 3/4; object-fit: cover;">
+          </td>
+          <td>
+            <strong>${product.name}</strong>
+            ${product.isNew ? '<span class="status-badge status-new" style="margin-left: 6px; font-size: 0.6rem;">Yangi</span>' : ''}
+            <div style="font-size: 0.75rem; color: var(--ink-secondary); margin-top: 2px;">
+              ${product.dimensions || ''} • ${product.material || ''}
+            </div>
+          </td>
+          <td>
+            <span style="font-size: 0.8rem; text-transform: uppercase;">${product.category}</span>
+          </td>
+          <td>
+            <strong>${formatPrice(product.price)}</strong>
+          </td>
+          <td>
+            <div style="display: flex; gap: 4px; align-items: center;">
+              ${swatches}
+            </div>
+          </td>
+          <td>
+            <div style="display: flex; gap: 8px;">
+              <a href="product.html?id=${product.id}" target="_blank" class="btn btn-secondary btn-sm" style="padding: 0.4rem 0.6rem;">Ko'rish</a>
+              <button type="button" class="btn btn-sm btn-delete-prod" onclick="handleDeleteProduct(${product.id})">
+                O'chirish
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // 2. Mobil kartochkalar
+  if (cardsContainer) {
+    cardsContainer.innerHTML = products.map(product => {
+      const swatches = (product.colors || []).map(c => `
+        <span class="swatch-circle" style="background-color: ${c.hex};" title="${c.name}"></span>
+      `).join('');
+
+      return `
+        <div class="admin-product-card">
+          <img src="${product.images[0]}" alt="${product.name}" class="admin-prod-card-img">
+          <div class="admin-prod-card-info">
+            <div class="admin-prod-card-top">
+              <div>
+                <h4 class="admin-prod-card-title">${product.name}</h4>
+                <div class="admin-prod-card-meta">
+                  <span class="prod-cat">${product.category}</span>
+                  ${product.isNew ? '<span class="status-badge status-new" style="font-size: 0.6rem; padding: 1px 5px;">Yangi</span>' : ''}
+                </div>
+              </div>
+              <div class="admin-prod-card-price">${formatPrice(product.price)}</div>
+            </div>
+
+            <div class="admin-prod-card-specs">
+              ${product.dimensions || ''} ${product.dimensions && product.material ? '•' : ''} ${product.material || ''}
+            </div>
+
+            <div class="admin-prod-card-colors">
+              ${swatches}
+            </div>
+
+            <div class="admin-prod-card-actions">
+              <a href="product.html?id=${product.id}" target="_blank" class="btn btn-secondary btn-sm">Ko'rish</a>
+              <button type="button" class="btn btn-sm btn-delete-prod" onclick="handleDeleteProduct(${product.id})">
+                O'chirish
+              </button>
+            </div>
           </div>
-        </td>
-        <td>
-          <span style="font-size: 0.8rem; text-transform: uppercase;">${product.category}</span>
-        </td>
-        <td>
-          <strong>${formatPrice(product.price)}</strong>
-        </td>
-        <td>
-          <div style="display: flex; gap: 4px; align-items: center;">
-            ${swatches}
-          </div>
-        </td>
-        <td>
-          <div style="display: flex; gap: 8px;">
-            <a href="product.html?id=${product.id}" target="_blank" class="btn btn-secondary btn-sm" style="padding: 0.4rem 0.6rem;">Ko'rish</a>
-            <button type="button" class="btn btn-sm" style="border: 1px solid var(--status-error); color: var(--status-error); padding: 0.4rem 0.6rem;" onclick="handleDeleteProduct(${product.id})">
-              O'chirish
-            </button>
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join('');
+        </div>
+      `;
+    }).join('');
+  }
 }
 
 window.handleDeleteProduct = function(productId) {

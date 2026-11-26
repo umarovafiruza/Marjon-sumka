@@ -663,6 +663,288 @@
   color: var(--status-warning);
 }
 
+.admin-desktop-only {
+  display: block;
+}
+
+.admin-mobile-only {
+  display: none;
+}
+
+/* PIN Kiritish maydoni */
+.admin-pin-input {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-none);
+  width: 100%;
+  color: var(--ink-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.admin-pin-input::placeholder {
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Mobil Kartochkalar (Mobile Order & Product Cards) */
+.admin-mobile-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-primary);
+  border: 1px dashed var(--border-subtle);
+  font-size: var(--text-sm);
+}
+
+/* 1. Buyurtma kartochkasi */
+.admin-order-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.admin-order-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-order-id-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-order-badge {
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.admin-order-date {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.admin-order-status-wrap {
+  flex-shrink: 0;
+}
+
+.admin-order-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-order-customer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background-color: var(--bg-surface);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+.admin-order-customer .customer-name,
+.admin-order-customer .customer-phone,
+.admin-order-customer .customer-address {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.admin-order-customer .customer-phone {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.admin-order-customer .customer-note {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  font-style: italic;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.admin-order-items {
+  font-size: 0.82rem;
+  padding: 0.25rem 0;
+}
+
+.admin-order-items .order-items-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.mobile-order-item {
+  margin-bottom: 4px;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.admin-order-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.order-total-label {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  font-weight: 600;
+}
+
+.order-total-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* 2. Mahsulot kartochkasi */
+.admin-product-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.admin-prod-card-img {
+  width: 75px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background-color: var(--bg-surface);
+}
+
+.admin-prod-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.admin-prod-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.admin-prod-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.admin-prod-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2px;
+}
+
+.admin-prod-card-meta .prod-cat {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--ink-secondary);
+}
+
+.admin-prod-card-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.admin-prod-card-specs {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.admin-prod-card-colors {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.admin-prod-card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.admin-prod-card-actions .btn {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.72rem;
+}
+
+.btn-delete-prod {
+  border: 1px solid var(--status-error) !important;
+  color: var(--status-error) !important;
+  background: transparent;
+  transition: all var(--transition-fast);
+}
+
+.btn-delete-prod:hover,
+.btn-delete-prod:active {
+  background-color: var(--status-error) !important;
+  color: var(--ink-inverted) !important;
+}
+
+.status-select {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  outline: none;
+}
+
+.status-select:focus {
+  border-color: var(--ink-primary);
+}
+
 .status-contacted {
   background-color: #E6F0FA;
   color: #1A5276;
@@ -943,9 +1225,21 @@
     text-align: center;
   }
 
-  /* Admin Mobil Moslashuv */
+  /* Admin Mobil Moslashuv (<= 768px) */
+  .admin-desktop-only {
+    display: none !important;
+  }
+
+  .admin-mobile-only {
+    display: flex !important;
+  }
+
+  .table-scroll-hint {
+    display: none !important;
+  }
+
   .admin-site-header {
-    min-height: 58px;
+    min-height: 56px;
     padding: 0.35rem 0;
   }
 
@@ -955,28 +1249,37 @@
 
   .admin-btn-shop {
     padding: 0.45rem 0.65rem;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .admin-btn-logout {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.68rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.72rem;
+    min-height: 38px;
+  }
+
+  .admin-login-wrap {
+    min-height: 70vh;
+    padding: 1.5rem 0;
   }
 
   .admin-card {
-    padding: 2.25rem 1.25rem;
+    padding: 2rem 1.25rem;
   }
 
   .admin-dashboard {
-    padding-top: 1.25rem;
+    padding-top: 1rem;
     padding-bottom: 2.5rem;
   }
 
   .admin-top-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
-    padding-bottom: 1rem;
+    gap: 0.85rem;
+    padding-bottom: 0.85rem;
     margin-bottom: 1.25rem;
   }
 
@@ -990,8 +1293,30 @@
   .admin-tab-btn {
     flex: 1;
     text-align: center;
-    padding: 0.75rem 0.35rem;
-    font-size: 0.72rem;
+    padding: 0.85rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .admin-bot-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .admin-bot-info {
+    justify-content: flex-start;
+  }
+
+  .admin-bot-text {
+    font-size: 0.75rem;
+  }
+
+  .admin-bot-test-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.8rem !important;
   }
 
   .admin-section-header {
@@ -1001,25 +1326,32 @@
     margin-bottom: 0.85rem;
   }
 
-  .table-scroll-hint {
-    display: inline-block;
-  }
-
   .admin-panel-card {
     padding: 1.25rem 1rem !important;
   }
 
+  .admin-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.85rem;
+  }
+
   .admin-form-row {
     grid-template-columns: 1fr !important;
+    gap: 0.85rem;
   }
 
-  .admin-table {
-    min-width: 720px;
+  .admin-submit-btn {
+    width: 100%;
+    padding: 1rem 1.5rem !important;
+    font-size: 0.85rem !important;
+    text-align: center;
+    justify-content: center;
   }
 
-  .admin-table th, .admin-table td {
-    padding: 0.75rem 0.85rem;
-    font-size: 0.75rem;
+  .status-select {
+    font-size: 1rem !important; /* iOS Safari avtomatik zoom bo'lishini to'xtatadi */
+    padding: 0.65rem 0.85rem;
+    width: 100%;
   }
 }
 
@@ -1110,6 +1442,29 @@
 
   .admin-btn-shop {
     padding: 0.45rem 0.55rem;
+  }
+
+  .admin-product-card {
+    grid-template-columns: 65px 1fr;
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .admin-prod-card-img {
+    width: 65px;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.75rem;
+    padding: 0.85rem 1rem;
   }
 }
 
