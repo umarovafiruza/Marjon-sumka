@@ -4,7 +4,7 @@
  */
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'marjon_bags_products_v6',
+  PRODUCTS: 'marjon_bags_products_v7',
   CART: 'marjon_bags_cart_v1',
   ORDERS: 'marjon_bags_orders_v1',
   ADMIN_AUTH: 'marjon_bags_admin_auth_v1'
