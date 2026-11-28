@@ -1,6 +1,6 @@
 /**
- * QUIET LUXURY — MAHSULOTLAR MA'LUMOTI (INITIAL DATA)
- * Loyiha talabiga binoan 8 ta yuqori didli ayollar sumkasi
+ * QUIET LUXURY — FAQAT SUMKALAR MA'LUMOTI (INITIAL DATA)
+ * Loyihada faqatgina ayollar sumkalari: Shoulder, Tote, Crossbody, Clutch
  */
 
 const INITIAL_PRODUCTS = [
@@ -19,8 +19,8 @@ const INITIAL_PRODUCTS = [
       "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?q=80&w=800&auto=format&fit=crop"
     ],
     dimensions: "26 x 15 x 8 sm",
-    material: "Silliq yuqori sifatli eko-charm, oltin tusli nozik fitinglar",
-    description: "Nafis egri chiziqlar va sokin hashamat ifodasi. Kundalik uchrashuvlar va maxsus kechalar uchun ideal hamroh.",
+    material: "Silliq yuqori sifatli Italiya nappa charmi, 24k oltin tusli nozik fitinglar",
+    description: "Nafis egri chiziqlar va sokin hashamat ifodasi. Kundalik uchrashuvlar va maxsus kechalar uchun ideal sumka.",
     isNew: true
   },
   {
@@ -37,9 +37,9 @@ const INITIAL_PRODUCTS = [
       "https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop"
     ],
-    dimensions: "34 x 28 x 14 sm",
-    material: "Donador tabiiy teksturali eko-charm, qulay ichki bo'lmalar",
-    description: "Katta sig'im va mukammal geometrik shakl. 13 dyuymli noutbuk va barcha zaruriy buyumlar bemalol sig'adi.",
+    dimensions: "35 x 28 x 14 sm",
+    material: "Donador tabiiy teksturali buzoq charmi, metall taglik tirgaklari",
+    description: "Katta sig'im va mukammal geometrik shakl. 13-14 dyuymli noutbuk, hujjatlar va barcha kerakli buyumlar bemalol sig'adi.",
     isNew: true
   },
   {
@@ -72,12 +72,12 @@ const INITIAL_PRODUCTS = [
       { name: "Shampan", hex: "#E7D8C9" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1566150902887-9679ec158ba6?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=800&auto=format&fit=crop"
     ],
     dimensions: "25 x 12 x 5 sm",
     material: "Ipakdek silliq sun'iy charm, magnitli xavfsiz qulf",
-    description: "Kamtarin, ammo ko'zni qamashtiruvchi noziklik. Har qanday oqshom libosini mukammal to'ldiradi.",
+    description: "Kamtarin, ammo ko'zni qamashtiruvchi noziklik. Har qanday oqshom uchrashuvlari va tantanalarni mukammal to'ldiradi.",
     isNew: true
   },
   {
@@ -95,7 +95,7 @@ const INITIAL_PRODUCTS = [
     ],
     dimensions: "30 x 24 x 10 sm",
     material: "Ultra-yumshoq mayin eko-charm, keng yelka kamari",
-    description: "Erkin va zamonaviy shahar qiyofasi. Shakli tana harakatlariga mos ravishda tabiiy egiladi.",
+    description: "Erkin va zamonaviy shahar qiyofasi. Shakli tana harakatlariga mos ravishda tabiiy egiladi va qulaylik baxsh etadi.",
     isNew: false
   },
   {
@@ -108,12 +108,12 @@ const INITIAL_PRODUCTS = [
       { name: "Krem", hex: "#EDE7DC" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1614179689702-355944cf0918?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=800&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=800&auto=format&fit=crop"
     ],
     dimensions: "36 x 30 x 12 sm",
     material: "Zich to'qilgan kanvas va eko-charm bezaklari",
-    description: "Kuz va yoz mavsumlari uchun qulay, bardoshli va yengil shopper sumka.",
+    description: "Barcha fasllar uchun qulay, bardoshli va yengil shopper sumka. Katta ichki bo'lmalar va mustahkam tutqichlar.",
     isNew: false
   },
   {
@@ -127,30 +127,31 @@ const INITIAL_PRODUCTS = [
       { name: "Fil suyagi", hex: "#F3EDE2" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1598532213005-522619717088?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=800&auto=format&fit=crop"
     ],
-    dimensions: "20 x 14 x 6 sm",
+    dimensions: "21 x 15 x 6 sm",
     material: "Silliq charmdan ishlangan qopqoqli korpus, metall zanjirli tasma",
-    description: "Klassik proporsiyalar va aristokratik ko'rinish. Bordo rangi har qanday obrazga chuqurlik baxsh etadi.",
+    description: "Klassik proporsiyalar va aristokratik ko'rinish. Elegant fitinglar va mustahkam yelkama zanjirli qulf.",
     isNew: false
   },
   {
     id: 8,
-    name: "Elysian Envelope Clutch",
-    price: 360000,
-    category: "Clutch",
+    name: "Cleo Minimalist Baguette",
+    price: 460000,
+    category: "Shoulder",
     colors: [
-      { name: "Zaytun yashil", hex: "#3A4035" },
-      { name: "Bej", hex: "#D8CBB8" }
+      { name: "Muzdek oq", hex: "#F5F5F7" },
+      { name: "Klassik qora", hex: "#1C1B1A" },
+      { name: "Shokolad", hex: "#3B2219" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=800&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop"
     ],
-    dimensions: "27 x 15 x 3 sm",
-    material: "Mat yumshoq charm, ichki karta cho'ntagi bilan",
-    description: "Konvert shaklidagi geometrik nafosat. Qo'lda ushlash uchun juda qulay.",
+    dimensions: "24 x 13 x 6 sm",
+    material: "Silliq sayqallangan charm, yengil kavisli korpus, fermuarli xavfsiz bo'lma",
+    description: "Yelka ostida nihoyatda qulay o'tiruvchi minimalist sumka. O'ziga xos arxitekturaviy nafislik ifodasi.",
     isNew: false
   }
 ];

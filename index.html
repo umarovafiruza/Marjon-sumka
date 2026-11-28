@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/pages.css?v=7">
 </head>
 <body>
 
@@ -77,9 +77,12 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal-item">
-          <div class="hero-image-wrapper">
-            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1000&auto=format&fit=crop" alt="Marjon Atelier sumka kolleksiyasi" class="hero-image">
+        <div class="hero-visual reveal-item" id="heroVisual">
+          <div class="hero-image-stage" id="heroImageStage">
+            <div class="hero-image-wrapper">
+              <img src="images/hero-bag-transparent.png?v=4" alt="Luna Shoulder Bag — Marjon Atelier" class="hero-image" id="heroImage">
+            </div>
+            <div class="hero-ambient-shadow"></div>
           </div>
           <div class="hero-floating-card">
             <strong>Luna Shoulder Bag</strong>
@@ -295,10 +298,10 @@
   <div class="toast-container"></div>
 
   <!-- SKRIPTLAR -->
-  <script src="js/data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js?v=9"></script>
+  <script src="js/storage.js?v=9"></script>
+  <script src="js/cart.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
   <script>
     // Bosh sahifadagi Yangi Kolleksiya mahsulotlarini render qilish
     document.addEventListener('DOMContentLoaded', () => {

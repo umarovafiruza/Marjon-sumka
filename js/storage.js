@@ -4,7 +4,7 @@
  */
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'marjon_bags_products_v1',
+  PRODUCTS: 'marjon_bags_products_v6',
   CART: 'marjon_bags_cart_v1',
   ORDERS: 'marjon_bags_orders_v1',
   ADMIN_AUTH: 'marjon_bags_admin_auth_v1'
@@ -15,17 +15,32 @@ const STORAGE_KEYS = {
 // --------------------------------------------------------------------------
 function getProducts() {
   const stored = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+  let products;
   if (!stored) {
     // Agar birinchi marta kirilayotgan bo'lsa, data.js dagi boshlang'ich ma'lumotlarni saqlaymiz
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
     return INITIAL_PRODUCTS;
   }
   try {
-    return JSON.parse(stored);
+    products = JSON.parse(stored);
   } catch (e) {
     console.error('Mahsulotlarni o\'qishda xatolik:', e);
     return INITIAL_PRODUCTS;
   }
+
+  // Eski keshdagi singan rasmlarni avtomatik tuzatish
+  let changed = false;
+  products = products.map(p => {
+    if (p.images && p.images.some(img => img && img.includes('photo-1566150902887-9679ec158ba6'))) {
+      changed = true;
+      p.images = p.images.map(img => img.includes('photo-1566150902887-9679ec158ba6') ? "https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop" : img);
+    }
+    return p;
+  });
+  if (changed) {
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+  }
+  return products;
 }
 
 function getProductById(id) {

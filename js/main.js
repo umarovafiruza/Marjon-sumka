@@ -107,9 +107,17 @@ function initScrollReveal() {
 // --------------------------------------------------------------------------
 // 4. MAHSULOT KARTOCHKASI GENERATORI (QUIET LUXURY TALABLARI BO'YICHA)
 // --------------------------------------------------------------------------
+function sanitizeImageUrl(url) {
+  if (!url || typeof url !== 'string') return 'https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop';
+  if (url.includes('1566150902887-9679ec158ba6')) {
+    return 'https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop';
+  }
+  return url;
+}
+
 function createProductCardHTML(product) {
-  const primaryImg = product.images[0] || '';
-  const secondaryImg = product.images[1] || product.images[0] || '';
+  const primaryImg = sanitizeImageUrl(product.images && product.images[0]);
+  const secondaryImg = sanitizeImageUrl((product.images && product.images[1]) || (product.images && product.images[0]));
 
   // Rang doirachalari
   const swatchesHTML = (product.colors || []).map(color => `
@@ -125,8 +133,8 @@ function createProductCardHTML(product) {
     <a href="product.html?id=${product.id}" class="product-card reveal-item" data-id="${product.id}">
       <div class="product-image-wrap">
         ${badgeHTML}
-        <img src="${primaryImg}" alt="${product.name}" class="product-img product-img-primary" loading="lazy">
-        <img src="${secondaryImg}" alt="${product.name} ko'rinishi" class="product-img product-img-secondary" loading="lazy">
+        <img src="${primaryImg}" alt="${product.name}" class="product-img product-img-primary" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1575032617751-6ddec2089882?q=80&w=800&auto=format&fit=crop';">
+        <img src="${secondaryImg}" alt="${product.name} ko'rinishi" class="product-img product-img-secondary" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800&auto=format&fit=crop';">
       </div>
       <div class="product-meta">
         <span class="product-category-label">${product.category}</span>
@@ -171,3 +179,5 @@ function showToast(message) {
     setTimeout(() => toast.remove(), 300);
   }, 3000);
 }
+
+
