@@ -298,6 +298,9 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .category-filters {
@@ -305,6 +308,8 @@
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .filter-btn {
@@ -1082,7 +1087,7 @@
     top: 64px;
     left: 0;
     width: 100%;
-    background-color: var(--bg-primary);
+    background-color: #FAF8F5;
     border-bottom: 1px solid var(--border-subtle);
     flex-direction: column;
     align-items: flex-start;
@@ -1092,7 +1097,7 @@
     opacity: 0;
     visibility: hidden;
     transition: transform 0.4s var(--ease-standard), opacity 0.3s ease, visibility 0.3s;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 16px 36px rgba(28, 27, 26, 0.12);
     z-index: var(--z-header);
   }
 
@@ -1118,8 +1123,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-none);
     transition: background-color var(--transition-fast);
   }
@@ -1204,6 +1211,9 @@
   }
 
   .filter-bar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
@@ -1211,15 +1221,18 @@
   }
 
   .category-filters {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 6px;
-    margin-left: calc(-1 * var(--container-pad));
-    margin-right: calc(-1 * var(--container-pad));
-    padding-left: var(--container-pad);
-    padding-right: var(--container-pad);
+    overscroll-behavior-x: contain;
+    padding: 4px 0 8px 0;
+    margin: 0;
+    gap: 0.5rem;
   }
 
   .category-filters::-webkit-scrollbar {
@@ -1229,12 +1242,17 @@
   .filter-btn {
     white-space: nowrap;
     flex-shrink: 0;
-    padding: 0.45rem 1rem;
-    font-size: 0.72rem;
+    min-height: 40px;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .filter-secondary-group {
     width: 100%;
+    min-width: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
@@ -1243,8 +1261,10 @@
   .color-filter-select,
   .sort-select {
     width: 100%;
-    font-size: 0.75rem;
-    padding: 0.55rem 0.65rem;
+    min-height: 44px;
+    font-size: 0.82rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
   }
 
   .catalog-stats {
